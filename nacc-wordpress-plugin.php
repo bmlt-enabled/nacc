@@ -6,7 +6,7 @@
  * Install:           Drop this directory in the "wp-content/plugins/" directory and activate it. You need to specify "[NACC]" in the code section of a page or a post.
  * Contributors:      BMLTGuy, pjaudiomv, bmltenabled
  * Authors:           bmltenabled
- * Version:           6.1.1
+ * Version:           6.1.2
  * Requires PHP:      8.0
  * Requires at least: 5.3
  * License:           GPL v2 or later
@@ -31,6 +31,7 @@ class NACC {
 	private const DEFAULT_LAYOUT = 'linear';
 	private const DEFAULT_SHOW_SPECIAL = false;
 	private const DEFAULT_ALLOW_SPECIAL = true;
+	private const DONATE_URL = 'https://bmltproject.org/donate/';
 
 	private $plugin_dir;
 	/**
@@ -355,6 +356,21 @@ class NACC {
 		);
 		// Add a settings link in the plugins list
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ static::class, 'settings_link' ] );
+		add_filter( 'plugin_row_meta', [ static::class, 'plugin_row_meta' ], 10, 2 );
+	}
+
+	/**
+	 * Add a "Donate" link to the plugin's row on the Plugins page.
+	 *
+	 * @param array  $links The plugin row meta links.
+	 * @param string $file  The plugin file the row belongs to.
+	 * @return array The links, with "Donate" added for this plugin.
+	 */
+	public static function plugin_row_meta( array $links, string $file ): array {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate', 'nacc' ) . '</a>';
+		}
+		return $links;
 	}
 
 	/**
@@ -402,6 +418,13 @@ class NACC {
 		?>
 		<div class="wrap">
 			<h2>NACC Settings</h2>
+			<div class="card">
+				<h2><?php esc_html_e( 'Support the BMLT Project', 'nacc' ); ?></h2>
+				<p><?php esc_html_e( 'NACC is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for everyone who uses them.', 'nacc' ); ?></p>
+				<p>
+					<a href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e( 'Donate', 'nacc' ); ?></a>
+				</p>
+			</div>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'nacc-group' ); ?>
 				<?php do_settings_sections( 'nacc-group' ); ?>
