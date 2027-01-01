@@ -48,7 +48,9 @@ The calculator UI lives in `nacc2/` as ES6 modules built with [Vite](https://vit
 ```bash
 cd nacc2
 npm install
+npm run dev            # serves the demo page from src/, reloading on changes
 npm run build          # builds nacc2/nacc.js (IIFE bundle)
+npm run preview        # serves the demo page with the built nacc.js
 ```
 
 Source files are in `nacc2/src/`. After editing, run `npm run build` to regenerate `nacc2/nacc.js`. The built file is committed to the repo so the WordPress plugin works without a build step during development.
